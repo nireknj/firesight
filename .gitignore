@@ -1,0 +1,40 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+build/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+
+# Large Datasets, Models & Geospatial Rasters
+data/
+models/
+*.tif
+*.tiff
+*.npy
+*.npz
+*.csv
+*.geojson
+*.grib
+*.h5
+
+# Tooling & OS
+.kilo/
+.impeccable/
+*.log
+.DS_Store
+Thumbs.db

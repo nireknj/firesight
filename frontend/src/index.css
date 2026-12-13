@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+:root {
+  --fs-bg-canvas: #0e1315;
+  --fs-bg-surface: #151c1f;
+  --fs-bg-well: #1c2529;
+  --fs-bg-hover: #222d32;
+  --fs-border: #263238;
+  --fs-border-strong: #34444c;
+
+  --fs-text-primary: #f1f5f6;
+  --fs-text-secondary: #9aaab2;
+  --fs-text-muted: #687982;
+
+  --fs-accent-ember: #e85d26;
+  --fs-accent-ember-hover: #f26d38;
+  --fs-state-critical: #e5484d;
+  --fs-state-elevated: #f5a623;
+  --fs-state-nominal: #2eb872;
+  --fs-state-info: #38bdf8;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--fs-bg-canvas);
+    color: var(--fs-text-primary);
+    font-family: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    caret-color: var(--fs-accent-ember);
+  }
+
+  ::selection {
+    background-color: rgba(232, 93, 38, 0.28);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fs-accent-ember);
+    outline-offset: 2px;
+  }
+
+  /* Subtle dark-slate scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--fs-bg-canvas);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--fs-border-strong);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #475b66;
+  }
+}
+
+/* Tabular monospace strictly for coordinates, timestamps, metrics, equations */
+.font-mono-telemetry {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums zero;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+/* Custom range input aligned to slate & ember tokens */
+input[type='range'].fs-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--fs-border-strong);
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+input[type='range'].fs-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--fs-accent-ember);
+  border: 2px solid var(--fs-text-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+input[type='range'].fs-range::-webkit-slider-thumb:hover {
+  background: var(--fs-accent-ember-hover);
+  transform: scale(1.1);
+}
+
+input[type='range'].fs-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--fs-accent-ember);
+  border: 2px solid var(--fs-text-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+/* Leaflet map skin */
+.leaflet-container {
+  background-color: var(--fs-bg-canvas) !important;
+  font-family: 'Public Sans', system-ui, sans-serif !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid var(--fs-border) !important;
+  border-radius: 6px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: var(--fs-bg-surface) !important;
+  color: var(--fs-text-primary) !important;
+  border-bottom: 1px solid var(--fs-border) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: var(--fs-bg-well) !important;
+  color: #ffffff !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--fs-bg-surface) !important;
+  color: var(--fs-text-primary) !important;
+  border: 1px solid var(--fs-border-strong) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--fs-bg-surface) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(14, 19, 21, 0.78) !important;
+  color: var(--fs-text-muted) !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--fs-text-secondary) !important;
+}
